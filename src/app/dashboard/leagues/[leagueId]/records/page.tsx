@@ -4,6 +4,7 @@ import { getRecordBook } from "@/lib/records";
 import Link from "next/link";
 import { RECORD_CATEGORIES, categoryPageCount } from "@/lib/record-book/catalog";
 import type { Metadata } from "next";
+import { getEra } from "@/lib/era";
 import { Target, Swords, CalendarDays, Flame, Trophy, TrendingUp, TrendingDown, Clover, BarChart3, type LucideIcon } from "lucide-react";
 
 export async function generateMetadata({
@@ -24,7 +25,8 @@ export default async function RecordBookPage({
 }) {
   const { leagueId } = await params;
   await requireLeagueMember(leagueId);
-  const records = await getRecordBook(leagueId);
+  const era = await getEra(leagueId);
+  const records = await getRecordBook(leagueId, era.scope);
 
   // Group by category, preserving insertion order
   const categories = new Map<string, typeof records>();
